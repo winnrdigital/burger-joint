@@ -72,12 +72,19 @@ _Curated knowledge. Updated over time._
 4. Deploy frontend + backend to Hetzner
 5. Live MVP in 7 weeks
 
+**Festival Launch (April 30, 2026):**
+- Premiere terrain.tv MVP alongside Jennifer's Awaken Ashram platform
+- Shared audience (health freedom + sovereignty)
+- Natural cross-promotion opportunity
+- 7-week MVP timeline = 2-week buffer before event
+
 **Next Steps:**
-1. Get Lovable account set up
+1. Get Lovable account set up (this week)
 2. I provide detailed UI prompt (from OpenClaw)
-3. You iterate design in Lovable
+3. You iterate design in Lovable (2-week sprint)
 4. I build backend API + workers in parallel
-5. Connect + test → launch
+5. Connect + test → April 16 soft launch
+6. Polish + festival prep → April 30 public premiere 🎉
 
 ### Awakened Ashram — Community Platform & Research Hub
 

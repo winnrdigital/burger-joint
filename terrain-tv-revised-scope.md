@@ -185,14 +185,64 @@
 
 ---
 
+## Launch Event: Festival Premier (April 30, 2026)
+
+**Context:** Premiering alongside Jennifer's Awaken Ashram platform at the same event.
+
+**Shared Audience:** Health freedom, sovereignty, terrain theory enthusiasts
+**Cross-Promotion:** Natural organic fit between platforms
+**Timeline Buffer:** 7 weeks to build MVP = 2 weeks wiggle room before event
+
+---
+
+## Revised Week-by-Week with Festival Target
+
+### Weeks 1-2 (Feb 25 - Mar 10): UI Design Sprint
+- **You:** Set up Lovable, iterate on UI design (fast feedback loops)
+- **Me:** Build database schema, API skeleton, authentication
+
+### Weeks 3-4 (Mar 11 - Mar 24): Core Features
+- **You:** Final UI polish in Lovable
+- **Me:** YouTube RSS worker, Rumble/BitChute RSS workers
+
+### Weeks 5-6 (Mar 25 - Apr 7): Integration & Transcription
+- **You:** Refine responsive design, test on mobile
+- **Me:** Whisper pipeline, transcript indexing, search optimization
+
+### Week 7 (Apr 8 - Apr 15): Testing & Performance
+- **Both:** End-to-end testing, bug fixes, performance optimization
+- **Result:** API stable, frontend responsive, search fast
+
+### Weeks 8-9 (Apr 16 - Apr 30): Polish & Festival Prep
+- **Soft launch:** April 16 (internal beta, gather feedback)
+- **Polish:** Apr 16-23 (fix bugs, optimize, design refinement)
+- **Festival prep:** Apr 24-30 (demo materials, marketing copy, screenshots)
+- **🎉 Public Premiere:** April 30 at festival (alongside Awaken Ashram)
+
+---
+
+## Success at Festival
+
+**Demo Requirements:**
+- ✅ 500+ videos indexed and searchable
+- ✅ Beautiful, responsive UI (no janky animations)
+- ✅ Fast search (<500ms response)
+- ✅ Transcripts visible alongside videos
+- ✅ Mobile-friendly (people will view on phones)
+- ✅ Memorable tagline + one-liner pitch
+
+**Lovable Advantage:** You can refine design all the way until launch day. No frontend code to rewrite, just prompt adjustments.
+
+---
+
 ## Next Steps
 
-1. **Today:** You set up Lovable account
-2. **Tomorrow:** I give you detailed UI prompt
-3. **This week:** You iterate UI in Lovable
-4. **This week:** I start building Node.js backend
-5. **Week 2:** Connect frontend → backend
-6. **Weeks 3-7:** Build out features, test, deploy
+1. **This week:** You set up Lovable account
+2. **Tomorrow:** I give you detailed UI prompt (from OpenClaw)
+3. **Weeks 1-2:** You iterate UI in Lovable (fast design feedback loops)
+4. **Weeks 1-7:** I build backend in parallel
+5. **Week 7:** Connect → test → launch
+6. **Apr 30:** Festival premiere 🎉
 
 ---
 
