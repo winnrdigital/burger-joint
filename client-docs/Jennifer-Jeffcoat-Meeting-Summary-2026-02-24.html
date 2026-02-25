@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jennifer & Mike Meeting Summary - Feb 24, 2026</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f9f9f9;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 28px;
+            margin: 0 0 10px 0;
+            color: #1a1a1a;
+        }
+        h2 {
+            font-size: 20px;
+            margin: 30px 0 15px 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 16px;
+            margin: 20px 0 10px 0;
+            color: #34495e;
+        }
+        .metadata {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+        .metadata p {
+            margin: 5px 0;
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        table th {
+            background: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .section-box {
+            background: #f0f7ff;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .action-priority {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .action-next {
+            background: #e8f4f8;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .checkbox {
+            margin-right: 8px;
+        }
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                padding: 0;
+            }
+            h1 {
+                page-break-after: avoid;
+            }
+            h2 {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Meeting Summary: Jennifer & Mike</h1>
+        <div class="metadata">
+            <p><strong>Date:</strong> February 24, 2026</p>
+            <p><strong>Topic:</strong> Awaken Ashram Platform Launch - Mighty Networks Build</p>
+        </div>
+
+        <h2>🎯 Executive Summary</h2>
+        <p>Jennifer is building <strong>Awaken Ashram</strong>—a research-focused community platform to connect micro learning hubs (Leo's Rising in Oregon, Fallbrook/San Diego school) with a central hub run by Jennifer. The platform will:</p>
+        <ol>
+            <li><strong>Community Hub</strong> — Mighty Networks-based social platform for community engagement</li>
+            <li><strong>Research Hub</strong> — Ethnographic data collection from micro hubs on child/family health, wellness metrics (following 12 standardized research points)</li>
+            <li><strong>Membership/Payments</strong> — Tiered access + farm products, with revenue flowing through Jennifer's central hub and distributed monthly to micro hubs</li>
+            <li><strong>Dashboard</strong> (Phase 2) — Custom analytics dashboard (built with AI cost-efficiency) to visualize membership revenue, research data across hubs, and researcher access</li>
+        </ol>
+
+        <h2>📍 Current Status</h2>
+        <ul>
+            <li>✅ Retreat center negotiations ongoing (1 location)</li>
+            <li>✅ Leo's Rising learning center (Oregon) — hired as consultant; built their website on Wix (just went live)</li>
+            <li>✅ Fallbrook school (San Diego) — interested in parenting module only</li>
+            <li>✅ Jennifer has 5-year vision, now refined down to core hub concept</li>
+            <li>⏰ <strong>Launch target:</strong> Festival date (soon) with 50 free members for 2 months beta</li>
+        </ul>
+
+        <h2>💡 Technical Architecture</h2>
+        <ul>
+            <li><strong>Platform:</strong> Mighty Networks</li>
+            <li><strong>Website:</strong> Wix → potential WordPress migration later</li>
+            <li><strong>Domain:</strong> New domain = <code>awakenashram.com</code> (currently checking availability)</li>
+            <li><strong>Payment:</strong> Stripe + card processing (Jennifer handles all costs, takes processing fees, distributes to micro hubs monthly)</li>
+            <li><strong>API:</strong> Mighty Networks API for data extraction + custom dashboard (Phase 2)</li>
+            <li><strong>Data:</strong> Research templates (3 tiers: <em>Birthing Within</em>, <em>Parenting Within</em>, <em>Living Within</em>, <em>Elders Within</em>)</li>
+        </ul>
+
+        <h2>🔑 Key Decisions Made</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Decision</th>
+                    <th>Details</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Communication</strong></td>
+                    <td>Email primary (<code>info@awakenashram.com</code>); Telegram/Slack possible later</td>
+                </tr>
+                <tr>
+                    <td><strong>Task Management</strong></td>
+                    <td>Mike uses Asana (Kanban board internally); Jennifer prefers email requests</td>
+                </tr>
+                <tr>
+                    <td><strong>Access Model</strong></td>
+                    <td>No shared passwords; use 1Password + role-based invites (WIX admin, Network Solutions admin, Mighty Networks admin)</td>
+                </tr>
+                <tr>
+                    <td><strong>Billing</strong></td>
+                    <td>Monthly retainer, billed on the 25th (30 days from start)</td>
+                </tr>
+                <tr>
+                    <td><strong>Research Team</strong></td>
+                    <td>Dr. Paul Thomás, Susan Humphreys, others—private researcher section in Mighty Networks</td>
+                </tr>
+                <tr>
+                    <td><strong>Micro Hub Structure</strong></td>
+                    <td>Each hub gets its own space + template; data syncs to central research hub</td>
+                </tr>
+                <tr>
+                    <td><strong>Free Trial</strong></td>
+                    <td>50 members × 2 months to test, then transition to paid memberships</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>✅ Action Items for Jennifer</h2>
+        
+        <h3>🔴 This Week (Priority)</h3>
+        <div class="action-priority">
+            <ul>
+                <li><input type="checkbox" class="checkbox"> <strong>Sign Proposal</strong> — Digital signature via Proposify link (sent to both emails)</li>
+                <li><input type="checkbox" class="checkbox"> <strong>Domain Check</strong> — Check if <code>awakenashram.com</code> is available (Mike checked—it's $11.28/year via Namecheap)</li>
+                <li><input type="checkbox" class="checkbox"> <strong>Register Domain</strong> — Buy <code>awakenashram.com</code> via your existing registrar (Network Solutions) or Namecheap</li>
+                <li><input type="checkbox" class="checkbox"> <strong>WIX Access</strong> — Invite Mike as <strong>Admin</strong> in WIX roles:
+                    <ul>
+                        <li>Go to Settings → Roles and Permissions</li>
+                        <li>Click "Invite People"</li>
+                        <li>Add <code>mike@winterdigital.com</code> as <strong>Admin</strong></li>
+                    </ul>
+                </li>
+                <li><input type="checkbox" class="checkbox"> <strong>Network Solutions Access</strong> — Add Mike as <strong>Admin</strong> to manage DNS for new domain</li>
+                <li><input type="checkbox" class="checkbox"> <strong>Email Setup</strong> — Create new email: <code>info@awakenashram.com</code> (for Mighty Networks account)</li>
+                <li><input type="checkbox" class="checkbox"> <strong>Vision Document</strong> — Email Mike the Word doc outline of your 3 circles/tiers concept (Birthing, Parenting, Living, Elders)</li>
+            </ul>
+        </div>
+
+        <h3>🟡 Next Phase (After Initial Setup)</h3>
+        <div class="action-next">
+            <ul>
+                <li><input type="checkbox" class="checkbox"> Work on Leo's Rising website (still adding pages—went live yesterday)</li>
+                <li><input type="checkbox" class="checkbox"> Clean up Awakened Method website (preparation for redirect to Awaken Ashram)</li>
+                <li><input type="checkbox" class="checkbox"> Prepare 12 standardized research points for data collection across hubs</li>
+                <li><input type="checkbox" class="checkbox"> List researcher contacts for private hub section (Dr. Paul Thomás, Susan Humphreys, etc.)</li>
+                <li><input type="checkbox" class="checkbox"> Define membership tiers (pricing, CSA vs. regular membership levels)</li>
+            </ul>
+        </div>
+
+        <h2>✅ Action Items for Mike (You)</h2>
+        
+        <h3>🔴 This Week</h3>
+        <div class="action-priority">
+            <ul>
+                <li><input type="checkbox" class="checkbox"> <strong>Create Mighty Networks Account</strong> — Set up new account under Jennifer's email (<code>info@awakenashram.com</code>); make her Master Admin</li>
+                <li><input type="checkbox" class="checkbox"> <strong>Send Action Items Email</strong> — Compile this list + any clarifications; send to <code>info@awakenashram.com</code></li>
+                <li><input type="checkbox" class="checkbox"> <strong>Asana Setup</strong> — Create Kanban board in Asana (To Do / In Progress / Testing / Live) for Jennifer to view (with email-only request model)</li>
+                <li><input type="checkbox" class="checkbox"> <strong>Access Checklist</strong> — Document all accounts needing access (WIX, Network Solutions, Mighty Networks, Stripe)</li>
+                <li><input type="checkbox" class="checkbox"> <strong>WIX Audit</strong> — Once Jennifer gives you admin access, verify domain migration process to <code>awakenashram.com</code></li>
+                <li><input type="checkbox" class="checkbox"> <strong>Await Vision Doc</strong> — Receive Jennifer's Word outline of the 3 circles + micro hub structure</li>
+            </ul>
+        </div>
+
+        <h3>🟡 Next Phase</h3>
+        <div class="action-next">
+            <ul>
+                <li><input type="checkbox" class="checkbox"> <strong>Visual Flowchart</strong> — Convert Jennifer's vision doc into visual architecture/schematic of Mighty Networks layout</li>
+                <li><input type="checkbox" class="checkbox"> <strong>Mighty Networks Configuration</strong> — Set up:
+                    <ul>
+                        <li>Main community hub (Jennifer's space)</li>
+                        <li>Researcher-only section (private)</li>
+                        <li>Template structure for micro hubs (Leo's Rising, San Diego school)</li>
+                        <li>Membership tiers + payment integration</li>
+                    </ul>
+                </li>
+                <li><input type="checkbox" class="checkbox"> <strong>WIX Optimization</strong> — Redesign for <code>awakenashram.com</code> domain; ensure clear CTA funnel to Mighty Networks</li>
+                <li><input type="checkbox" class="checkbox"> <strong>Research Data Templates</strong> — Work with Jennifer to define database fields for the 12 standardized research points</li>
+                <li><input type="checkbox" class="checkbox"> <strong>API Integration</strong> (Phase 2) — Plan custom dashboard using Mighty Networks API for revenue/research visualization</li>
+            </ul>
+        </div>
+
+        <h2>🏢 People & Roles</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Contact</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Jennifer</strong></td>
+                    <td>Founder, Primary Content</td>
+                    <td><code>info@awakenashram.com</code></td>
+                    <td>Researcher, consultant, runs central hub</td>
+                </tr>
+                <tr>
+                    <td><strong>Mike</strong></td>
+                    <td>Project Lead, Tech Owner</td>
+                    <td><code>mike@winterdigital.com</code></td>
+                    <td>Handles Mighty Networks build, WIX, API integration</td>
+                </tr>
+                <tr>
+                    <td><strong>Mike's Dev Team</strong></td>
+                    <td>Backend/API</td>
+                    <td><code>developer@winterdigital.com</code></td>
+                    <td>Will help with complex Mighty Networks API work</td>
+                </tr>
+                <tr>
+                    <td><strong>Leo's Rising</strong></td>
+                    <td>Micro Hub 1 (Oregon)</td>
+                    <td>Leo's Rising dot com</td>
+                    <td>Jennifer is doing their website (Wix); launching research hub</td>
+                </tr>
+                <tr>
+                    <td><strong>Fallbrook School</strong></td>
+                    <td>Micro Hub 2 (San Diego)</td>
+                    <td>—</td>
+                    <td>Parenting module focus only (not full research)</td>
+                </tr>
+                <tr>
+                    <td><strong>Dr. Paul Thomás</strong></td>
+                    <td>Research Lead</td>
+                    <td>—</td>
+                    <td>Private researcher section</td>
+                </tr>
+                <tr>
+                    <td><strong>Susan Humphreys</strong></td>
+                    <td>Research Lead</td>
+                    <td>—</td>
+                    <td>Long-term collaboration partner</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>💰 Pricing & Payments</h2>
+        <ul>
+            <li><strong>Retainer:</strong> Monthly (30 days from start; billed on 25th)</li>
+            <li><strong>Payment Method:</strong> Mike handles setup details</li>
+            <li><strong>Stripe Account:</strong> Jennifer's personal Stripe (Mike gets API access for integration)</li>
+            <li><strong>Micro Hub Payouts:</strong> Monthly disbursement to each hub (minus processing fees + Jennifer's cut)</li>
+            <li><strong>Dashboard Phase 2:</strong> Cost to be determined when building custom analytics</li>
+        </ul>
+
+        <h2>🗓️ Timeline</h2>
+        <ul>
+            <li><strong>This Week:</strong> Access setup, domain registration, vision doc</li>
+            <li><strong>Week 2-3:</strong> Mighty Networks MVP configuration, WIX migration, initial design review</li>
+            <li><strong>Week 4+:</strong> Testing with 50 free beta users, refinement before festival launch</li>
+            <li><strong>Festival Date:</strong> Public launch with Awakened Ashram platform live</li>
+            <li><strong>May 21:</strong> Jennifer back at retreat center for next phase expansion</li>
+        </ul>
+
+        <h2>📌 Next Meeting</h2>
+        <ul>
+            <li><strong>Format:</strong> Bi-weekly calls via Calendly (Jennifer prefers for scheduling ease)</li>
+            <li><strong>First Check-In:</strong> Once action items above are complete (likely ~1 week)</li>
+        </ul>
+
+        <h2>🔐 Security Notes</h2>
+        <ul>
+            <li><strong>NO shared passwords</strong> — Use 1Password + role-based invites instead</li>
+            <li><strong>Best Practices:</strong> WIX admin invite, Network Solutions admin invite, Mighty Networks account under Jennifer's email</li>
+            <li>Mike uses 1Password for secure credential storage; Jennifer writes passwords on paper in physical books (valid for crypto/sensitive items)</li>
+        </ul>
+    </div>
+</body>
+</html>

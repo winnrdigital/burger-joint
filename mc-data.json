@@ -1,0 +1,271 @@
+{
+  "currentTab": "dashboard",
+  "currentTask": null,
+  "currentClient": null,
+  "currentAgent": null,
+  "currentMeeting": null,
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Build video curation system",
+      "description": "Implement RSS ingest and video preview",
+      "column": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-03-15"
+    },
+    {
+      "id": 2,
+      "title": "Design subscription tiers",
+      "description": "Plan paid features and pricing",
+      "column": "backlog",
+      "priority": "medium",
+      "dueDate": "2026-04-01"
+    },
+    {
+      "id": 3,
+      "title": "Client site maintenance",
+      "description": "Fix Voxel + Paid Members conflict",
+      "column": "in-progress",
+      "priority": "high",
+      "dueDate": "2026-02-28"
+    }
+  ],
+  "priorities": [
+    "Launch terrain.tv MVP",
+    "Scale agency to $20k/month",
+    "Implement Stripe integration",
+    "Document Private House workflow"
+  ],
+  "notes": "",
+  "activityLog": [
+    {
+      "time": "Now",
+      "text": "Server initialized with sample data"
+    }
+  ],
+  "clients": [
+    {
+      "id": 1,
+      "name": "The Way Forward",
+      "value": 5000,
+      "status": "active",
+      "startDate": "2026-01-15"
+    },
+    {
+      "id": 2,
+      "name": "Acme Corp",
+      "value": 3500,
+      "status": "active",
+      "startDate": "2025-11-01"
+    },
+    {
+      "id": 3,
+      "name": "Tech Startup",
+      "value": 2000,
+      "status": "pending",
+      "startDate": "2026-02-01"
+    }
+  ],
+  "monthlyRevenue": [
+    6000,
+    7500,
+    8200,
+    8500,
+    9000,
+    10500
+  ],
+  "agents": [
+    {
+      "id": 1,
+      "name": "Merlin",
+      "role": "Primary Assistant",
+      "status": "online",
+      "model": "gpt-4o-mini",
+      "avatar": "🧙",
+      "description": "Your primary AI assistant. Handles daily tasks, research, writing, and coordination across all projects.",
+      "capabilities": [
+        "Task coordination",
+        "Research & web search",
+        "Writing & content",
+        "Code review",
+        "Email management",
+        "Obsidian vault management"
+      ],
+      "activityLog": [
+        {
+          "time": "2 min ago",
+          "text": "Updated MEMORY.md with session notes"
+        },
+        {
+          "time": "1 hour ago",
+          "text": "Completed competitor analysis for terrain.tv"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Architect",
+      "role": "Infrastructure & Design",
+      "status": "online",
+      "model": "claude-sonnet",
+      "avatar": "🏗️",
+      "description": "Specialized in system architecture, infrastructure decisions, and technical design.",
+      "capabilities": [
+        "Architecture design",
+        "System planning",
+        "Infrastructure setup",
+        "Performance optimization",
+        "Security hardening"
+      ],
+      "activityLog": [
+        {
+          "time": "30 min ago",
+          "text": "Reviewed terrain.tv phase 2 architecture"
+        },
+        {
+          "time": "2 hours ago",
+          "text": "Designed Private House webhook integration"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Code Scout",
+      "role": "Development & QA",
+      "status": "busy",
+      "model": "gpt-4o",
+      "avatar": "⚙️",
+      "description": "Handles code implementation, debugging, and quality assurance.",
+      "capabilities": [
+        "Code implementation",
+        "Bug fixing",
+        "Testing & QA",
+        "Performance tuning",
+        "Integration work"
+      ],
+      "activityLog": [
+        {
+          "time": "15 min ago",
+          "text": "Deploying partner redirect to production"
+        },
+        {
+          "time": "45 min ago",
+          "text": "Testing login flow with new redirect logic"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Research Bot",
+      "role": "Market Intelligence",
+      "status": "offline",
+      "model": "haiku",
+      "avatar": "🔍",
+      "description": "Specializes in market research, competitive analysis, and trend identification.",
+      "capabilities": [
+        "Market research",
+        "Competitor analysis",
+        "Trends",
+        "Data collection",
+        "Report generation"
+      ],
+      "activityLog": [
+        {
+          "time": "1 day ago",
+          "text": "Completed health niche competitor analysis"
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": 1,
+      "date": "2026-02-23",
+      "question": "Should we prioritize Paid Members/Private House integration fix or terrain.tv MVP?",
+      "summary": "Decided to move The Way Forward project to secondary priority. Focus on terrain.tv MVP first.",
+      "agents": [
+        "Merlin",
+        "Architect"
+      ]
+    },
+    {
+      "id": 2,
+      "date": "2026-02-22",
+      "question": "What tech stack for terrain.tv?",
+      "summary": "Selected Next.js + Node.js backend + PostgreSQL + Qdrant for RAG.",
+      "agents": [
+        "Architect",
+        "Code Scout"
+      ]
+    }
+  ],
+  "meetings": [
+    {
+      "id": 1,
+      "title": "Weekly Sync - Terrain.tv Progress",
+      "dateTime": "2026-02-25T10:00",
+      "attendees": "Architect, Code Scout, Research Bot",
+      "type": "zoom",
+      "prepNotes": "Review MVP progress",
+      "agendaItems": [
+        {
+          "text": "MVP status update",
+          "completed": false
+        }
+      ],
+      "notes": "",
+      "actionItems": []
+    },
+    {
+      "id": 2,
+      "title": "Client Review - The Way Forward",
+      "dateTime": "2026-03-03T14:30",
+      "attendees": "Client Contact, Code Scout",
+      "type": "call",
+      "prepNotes": "Prepare demo",
+      "agendaItems": [
+        {
+          "text": "Demo redirect functionality",
+          "completed": false
+        }
+      ],
+      "notes": "",
+      "actionItems": []
+    }
+  ],
+  "intel": [
+    {
+      "id": 1,
+      "title": "New Terrain Theory Research Published",
+      "summary": "Major university releases findings on biological terrain.",
+      "category": "terrain-updates",
+      "importance": "hot",
+      "source": "https://example.com",
+      "dateAdded": "2026-02-24"
+    },
+    {
+      "id": 2,
+      "title": "GPT-5 Capabilities Preview Released",
+      "summary": "OpenAI previews next generation model.",
+      "category": "ai-news",
+      "importance": "notable",
+      "source": "https://openai.com",
+      "dateAdded": "2026-02-24"
+    },
+    {
+      "id": 3,
+      "title": "Health Freedom Summit 2026",
+      "summary": "Conference focused on sovereignty and alternative health.",
+      "category": "opportunities",
+      "importance": "hot",
+      "source": "https://healthfreedom.summit.com",
+      "dateAdded": "2026-02-24"
+    }
+  ],
+  "expandedMeeting": null,
+  "intelFilters": {
+    "category": "",
+    "importance": ""
+  },
+  "lastSync": "2026-02-24T07:59:35.450Z"
+}

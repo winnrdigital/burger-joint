@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Logs
+logs/
+*.log
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Temporary
+.tmp/
+tmp/
+
+# Don't commit actual secret values
+1PASSWORD_SETUP.md  # Contains examples but OK to store structure
+
+# Mission Control data (keep local only)
+mission-control.html (optional - can commit)
+
+# Embedded repos (separate projects)
+the-way-forward/
+terrain-tv/

@@ -1,0 +1,16 @@
+#!/bin/bash
+
+# op-get: Simple wrapper around `op` command
+# Requires 1Password app to be unlocked
+# Usage: op-get <item-name> [vault-name] [field-name]
+# Examples:
+#   op-get GitHub Shared username
+#   op-get "Gemini Key" Shared password
+#   op-get "The Way Forward Production" Shared api_key
+
+ITEM="${1:?Missing item name}"
+VAULT="${2:-Shared}"
+FIELD="${3:-password}"
+
+# Just call op directly - the app integration handles auth
+op item get "$ITEM" --vault "$VAULT" --fields "$FIELD" --reveal 2>/dev/null

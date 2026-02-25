@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awakened Ashram - Platform Architecture Flowchart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        
+        h2 {
+            color: #a0d995;
+            margin: 40px 0 20px 0;
+            font-size: 22px;
+            border-bottom: 2px solid #a0d995;
+            padding-bottom: 10px;
+        }
+        
+        /* ACCESS FLOW */
+        .access-flow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .access-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid;
+            border-radius: 12px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .access-box.public {
+            border-color: #4a90e2;
+        }
+        
+        .access-box.paid {
+            border-color: #7ed321;
+        }
+        
+        .access-box h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid currentColor;
+        }
+        
+        .access-box.public h3 {
+            color: #4a90e2;
+        }
+        
+        .access-box.paid h3 {
+            color: #7ed321;
+        }
+        
+        .access-box ul {
+            list-style: none;
+        }
+        
+        .access-box li {
+            color: #ddd;
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            font-size: 14px;
+        }
+        
+        .access-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+        
+        .access-box.public li:before {
+            color: #4a90e2;
+        }
+        
+        .access-box.paid li:before {
+            color: #7ed321;
+        }
+        
+        /* NAVIGATION HIERARCHY */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+        
+        .nav-item {
+            background: rgba(160, 217, 149, 0.1);
+            border-left: 4px solid #a0d995;
+            padding: 20px;
+            border-radius: 8px;
+            color: #ddd;
+            font-weight: 500;
+            text-align: center;
+        }
+        
+        .nav-item.primary {
+            background: rgba(160, 217, 149, 0.2);
+            border-left: 4px solid #7ed321;
+            font-weight: 600;
+            color: #7ed321;
+        }
+        
+        /* SPACES */
+        .spaces-section {
+            margin-bottom: 60px;
+        }
+        
+        .spaces-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .space-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .space-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #a0d995;
+            transform: translateY(-5px);
+        }
+        
+        .space-card h4 {
+            color: #a0d995;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .space-card.circles h4 {
+            color: #7ed321;
+        }
+        
+        .space-card.mentor h4 {
+            color: #f5a623;
+        }
+        
+        .space-card.research h4 {
+            color: #50e3c2;
+        }
+        
+        .space-card.community h4 {
+            color: #b8e986;
+        }
+        
+        .space-card ul {
+            list-style: none;
+            font-size: 13px;
+            color: #bbb;
+        }
+        
+        .space-card li {
+            padding: 6px 0;
+            padding-left: 18px;
+            position: relative;
+        }
+        
+        .space-card li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+        }
+        
+        /* CIRCLES DETAIL */
+        .circles-section {
+            margin-bottom: 60px;
+        }
+        
+        .circles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .circle-card {
+            background: linear-gradient(135deg, rgba(126, 211, 33, 0.15) 0%, rgba(160, 217, 149, 0.05) 100%);
+            border: 2px solid #7ed321;
+            border-radius: 10px;
+            padding: 25px;
+        }
+        
+        .circle-card h4 {
+            color: #7ed321;
+            margin-bottom: 12px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .circle-card p {
+            color: #bbb;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        
+        .circle-card ul {
+            list-style: none;
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        .circle-card li {
+            padding: 4px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+        
+        .circle-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #7ed321;
+        }
+        
+        /* FLOWCHART DIAGRAM */
+        .flowchart {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(160, 217, 149, 0.3);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+            overflow-x: auto;
+        }
+        
+        .flow-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+        
+        .flow-box {
+            background: rgba(126, 211, 33, 0.2);
+            border: 2px solid #7ed321;
+            border-radius: 8px;
+            padding: 20px;
+            color: #7ed321;
+            font-weight: 600;
+            text-align: center;
+            min-width: 140px;
+            white-space: nowrap;
+        }
+        
+        .flow-box.home {
+            background: rgba(74, 144, 226, 0.2);
+            border-color: #4a90e2;
+            color: #4a90e2;
+        }
+        
+        .flow-box.gate {
+            background: rgba(245, 166, 35, 0.2);
+            border-color: #f5a623;
+            color: #f5a623;
+        }
+        
+        .arrow {
+            color: #a0d995;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        /* MENTOR TRAINING */
+        .mentor-section {
+            margin-bottom: 60px;
+        }
+        
+        .mentor-foundations {
+            background: rgba(245, 166, 35, 0.1);
+            border-left: 4px solid #f5a623;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .mentor-foundations h4 {
+            color: #f5a623;
+            margin-bottom: 15px;
+        }
+        
+        .mentor-foundations ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .mentor-foundations li {
+            color: #bbb;
+            font-size: 13px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .mentor-foundations li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #f5a623;
+        }
+        
+        .mentor-tracks {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        
+        .mentor-track {
+            background: rgba(245, 166, 35, 0.15);
+            border: 1px solid #f5a623;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .mentor-track h5 {
+            color: #f5a623;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .mentor-track p {
+            color: #aaa;
+            font-size: 12px;
+        }
+        
+        /* LEGEND */
+        .legend {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(160, 217, 149, 0.3);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 60px;
+        }
+        
+        .legend h3 {
+            color: #a0d995;
+            margin-bottom: 15px;
+        }
+        
+        .legend-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 4px;
+            border: 2px solid;
+        }
+        
+        .legend-color.circles {
+            background: rgba(126, 211, 33, 0.3);
+            border-color: #7ed321;
+        }
+        
+        .legend-color.mentor {
+            background: rgba(245, 166, 35, 0.3);
+            border-color: #f5a623;
+        }
+        
+        .legend-color.research {
+            background: rgba(80, 227, 194, 0.3);
+            border-color: #50e3c2;
+        }
+        
+        .legend-color.community {
+            background: rgba(184, 233, 134, 0.3);
+            border-color: #b8e986;
+        }
+        
+        .legend-color.public {
+            background: rgba(74, 144, 226, 0.3);
+            border-color: #4a90e2;
+        }
+        
+        .legend-text {
+            color: #ddd;
+            font-size: 13px;
+        }
+        
+        @media (max-width: 768px) {
+            .access-flow {
+                grid-template-columns: 1fr;
+            }
+            
+            .flow-row {
+                flex-direction: column;
+            }
+            
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧘 Awakened Ashram Platform Architecture</h1>
+        
+        <!-- ACCESS FLOW -->
+        <h2>🔐 Access Flow & Membership Tiers</h2>
+        <div class="access-flow">
+            <div class="access-box public">
+                <h3>📖 Public (Free) Layer</h3>
+                <ul>
+                    <li>Monthly Newsletter</li>
+                    <li>Research Highlights</li>
+                    <li>Festival Information</li>
+                    <li>Podcast Previews</li>
+                    <li>Vendor Previews</li>
+                    <li>Ashram Directory Browse</li>
+                </ul>
+            </div>
+            <div class="access-box paid">
+                <h3>🔑 Paid Membership</h3>
+                <ul>
+                    <li>Circle Courses (All 4)</li>
+                    <li>Live Intensives</li>
+                    <li>Research Participation</li>
+                    <li>Micro-Ashram Toolkit</li>
+                    <li>Full Podcast Archives</li>
+                    <li>Practitioner Directory</li>
+                    <li>Marketplace Posting</li>
+                    <li>Second-Hand Exchange</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- NAVIGATION -->
+        <h2>🗺️ Primary Navigation Menu</h2>
+        <div class="nav-grid">
+            <div class="nav-item primary">🏠 Home</div>
+            <div class="nav-item primary">🔄 The Circles</div>
+            <div class="nav-item primary">👨‍🏫 Village Mentor Training</div>
+            <div class="nav-item primary">🎙️ Podcasts</div>
+            <div class="nav-item">🌍 Find an Ashram</div>
+            <div class="nav-item">🏘️ Micro-Ashrams</div>
+            <div class="nav-item">📊 Research & Living Library</div>
+            <div class="nav-item">🎓 Adult Education Center</div>
+            <div class="nav-item">🛒 Marketplace</div>
+            <div class="nav-item">🎉 Living Ashram Festival</div>
+            <div class="nav-item">👥 Practitioner Directory</div>
+            <div class="nav-item">💬 Community Commons</div>
+        </div>
+        
+        <!-- THE FOUR CIRCLES -->
+        <h2>🔄 The Four Life-Stage Circles</h2>
+        <div class="circles-grid">
+            <div class="circle-card">
+                <h4>🤰 Pregnancy Within</h4>
+                <p>Conception through postpartum</p>
+                <ul>
+                    <li>Prenatal development</li>
+                    <li>Perinatal support</li>
+                    <li>Maternal well-being</li>
+                    <li>Early bonding</li>
+                </ul>
+            </div>
+            <div class="circle-card">
+                <h4>🌱 Living Within</h4>
+                <p>Adult development & integration</p>
+                <ul>
+                    <li>Personal growth</li>
+                    <li>Embodied awareness</li>
+                    <li>7 developmental layers</li>
+                    <li>Self-understanding</li>
+                </ul>
+            </div>
+            <div class="circle-card">
+                <h4>👨‍👩‍👧‍👦 Parenting Within</h4>
+                <p>Relational parenting framework</p>
+                <ul>
+                    <li>Developmental guidance</li>
+                    <li>Relational regulation</li>
+                    <li>Educational sovereignty</li>
+                    <li>Intergenerational wisdom</li>
+                </ul>
+            </div>
+            <div class="circle-card">
+                <h4>👴 Elder Within</h4>
+                <p>Stewardship & legacy</p>
+                <ul>
+                    <li>Hormonal transitions</li>
+                    <li>Masculine maturation</li>
+                    <li>Stewardship role</li>
+                    <li>Cultural transmission</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- EACH CIRCLE CONTAINS -->
+        <div style="background: rgba(126, 211, 33, 0.1); border: 1px solid #7ed321; border-radius: 8px; padding: 20px; margin-bottom: 60px;">
+            <h4 style="color: #7ed321; margin-bottom: 15px;">📚 Each Circle Includes:</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px;">
+                <div style="color: #bbb; padding: 10px; border-left: 3px solid #7ed321; padding-left: 15px;">Self-Paced Course Library</div>
+                <div style="color: #bbb; padding: 10px; border-left: 3px solid #7ed321; padding-left: 15px;">Live Intensives</div>
+                <div style="color: #bbb; padding: 10px; border-left: 3px solid #7ed321; padding-left: 15px;">Monthly Q&A Sessions</div>
+                <div style="color: #bbb; padding: 10px; border-left: 3px solid #7ed321; padding-left: 15px;">Research Portal</div>
+                <div style="color: #bbb; padding: 10px; border-left: 3px solid #7ed321; padding-left: 15px;">Podcast Archives</div>
+            </div>
+        </div>
+        
+        <!-- VILLAGE MENTOR TRAINING -->
+        <h2>👨‍🏫 Village Mentor Training</h2>
+        <div class="mentor-foundations">
+            <h4>🎯 Core Foundations (All Mentor Tracks)</h4>
+            <ul>
+                <li>7 Developmental Lenses</li>
+                <li>Community-Based Longitudinal Cultural Research</li>
+                <li>Ethics & Boundaries</li>
+                <li>Facilitation Skills</li>
+                <li>Somatic & Trauma-Informed Safety</li>
+                <li>Micro-Ashram Hosting Protocol</li>
+                <li>Cultural Stewardship Principles</li>
+            </ul>
+        </div>
+        
+        <h4 style="color: #f5a623; margin-bottom: 15px;">🌟 Mentor Tracks:</h4>
+        <div class="mentor-tracks">
+            <div class="mentor-track">
+                <h5>🤰 Birth Within</h5>
+                <p>Pregnancy & perinatal mentorship</p>
+            </div>
+            <div class="mentor-track">
+                <h5>👨‍👩‍👧‍👦 Parenting Within</h5>
+                <p>Parent guidance & circle leadership</p>
+            </div>
+            <div class="mentor-track">
+                <h5>🌱 Living Within</h5>
+                <p>Adult development mentorship</p>
+            </div>
+            <div class="mentor-track">
+                <h5>👴 Elder Within</h5>
+                <p>Elder stewardship & wisdom transmission</p>
+            </div>
+        </div>
+        
+        <!-- SPACES -->
+        <h2 style="margin-top: 60px;">🏗️ Mighty Networks Spaces (To Create)</h2>
+        <div class="spaces-grid">
+            <div class="space-card circles">
+                <h4>🔄 The 4 Life-Stage Circles</h4>
+                <ul>
+                    <li>Pregnancy Within</li>
+                    <li>Living Within</li>
+                    <li>Parenting Within</li>
+                    <li>Elder Within</li>
+                </ul>
+            </div>
+            <div class="space-card mentor">
+                <h4>👨‍🏫 Village Mentor Training</h4>
+                <ul>
+                    <li>Unified mentor hub</li>
+                    <li>4 specialized tracks</li>
+                    <li>Curriculum library</li>
+                    <li>Certification tracking</li>
+                </ul>
+            </div>
+            <div class="space-card community">
+                <h4>🏘️ Micro-Ashram Hub</h4>
+                <ul>
+                    <li>Directory of local circles</li>
+                    <li>Startup toolkit</li>
+                    <li>Regional coordination</li>
+                    <li>Gatherings portal</li>
+                </ul>
+            </div>
+            <div class="space-card research">
+                <h4>📊 Research & Living Library</h4>
+                <ul>
+                    <li>Data collection portal</li>
+                    <li>Research findings</li>
+                    <li>State of Health Report</li>
+                    <li>Longitudinal tracking</li>
+                </ul>
+            </div>
+            <div class="space-card">
+                <h4>🎓 Adult Education Center</h4>
+                <ul>
+                    <li>Supplemental courses</li>
+                    <li>Skill development</li>
+                    <li>Guest educators</li>
+                    <li>Specialty topics</li>
+                </ul>
+            </div>
+            <div class="space-card">
+                <h4>👥 Practitioner Directory</h4>
+                <ul>
+                    <li>Searchable mentor list</li>
+                    <li>Specialization filters</li>
+                    <li>Availability calendar</li>
+                    <li>Contact information</li>
+                </ul>
+            </div>
+            <div class="space-card">
+                <h4>🛒 Marketplace</h4>
+                <ul>
+                    <li>Vendor products</li>
+                    <li>Second-hand exchange</li>
+                    <li>Member listings</li>
+                    <li>Commission structure</li>
+                </ul>
+            </div>
+            <div class="space-card community">
+                <h4>💬 Community Commons</h4>
+                <ul>
+                    <li>General discussion</li>
+                    <li>Member intros</li>
+                    <li>Event sharing</li>
+                    <li>Announcements</li>
+                </ul>
+            </div>
+            <div class="space-card">
+                <h4>🎉 Living Ashram Festival</h4>
+                <ul>
+                    <li>Annual gathering hub</li>
+                    <li>Speaker bios</li>
+                    <li>Schedule & logistics</li>
+                    <li>Registration portal</li>
+                </ul>
+            </div>
+            <div class="space-card research">
+                <h4>🔒 Private Researchers</h4>
+                <ul>
+                    <li>Data analysis space</li>
+                    <li>Collaboration hub</li>
+                    <li>Publication drafting</li>
+                    <li>Team discussions</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- MICRO-ASHRAMS -->
+        <h2 style="margin-top: 60px;">🌍 Micro-Ashrams (Decentralized Model)</h2>
+        <div style="background: rgba(80, 227, 194, 0.1); border: 1px solid #50e3c2; border-radius: 10px; padding: 30px; margin-bottom: 60px;">
+            <p style="color: #ddd; margin-bottom: 20px; line-height: 1.6;">Local embodied gatherings that bring the work into lived practice. Each Micro-Ashram becomes a node in the research network, reporting data back to the central hub.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <div style="color: #50e3c2; padding: 10px; border-left: 3px solid #50e3c2; padding-left: 15px;">
+                    <strong>🤰 Birth Support Circles</strong>
+                </div>
+                <div style="color: #50e3c2; padding: 10px; border-left: 3px solid #50e3c2; padding-left: 15px;">
+                    <strong>👨‍👩‍👧 Parenting Circles</strong>
+                </div>
+                <div style="color: #50e3c2; padding: 10px; border-left: 3px solid #50e3c2; padding-left: 15px;">
+                    <strong>👴 Elder Councils</strong>
+                </div>
+                <div style="color: #50e3c2; padding: 10px; border-left: 3px solid #50e3c2; padding-left: 15px;">
+                    <strong>🌿 Land-Based Learning</strong>
+                </div>
+                <div style="color: #50e3c2; padding: 10px; border-left: 3px solid #50e3c2; padding-left: 15px;">
+                    <strong>📚 Study Groups</strong>
+                </div>
+                <div style="color: #50e3c2; padding: 10px; border-left: 3px solid #50e3c2; padding-left: 15px;">
+                    <strong>🎯 Mentor-Led Forums</strong>
+                </div>
+            </div>
+        </div>
+        
+        <!-- RESEARCH MODEL -->
+        <h2>📊 Community-Based Longitudinal Cultural Research</h2>
+        <div style="background: rgba(80, 227, 194, 0.1); border: 1px solid #50e3c2; border-radius: 10px; padding: 30px; margin-bottom: 60px;">
+            <h4 style="color: #50e3c2; margin-bottom: 20px;">🎯 Purpose:</h4>
+            <p style="color: #ddd; margin-bottom: 20px;">Document lived experiences over time. Examine how decentralized, intergenerational community structures influence health, education, and relational outcomes. <strong>Not corporate-sponsored—community-funded through membership.</strong></p>
+            
+            <h4 style="color: #50e3c2; margin-bottom: 15px;">🔬 Methodologies:</h4>
+            <ul style="list-style: none; margin-bottom: 20px;">
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #50e3c2;">→</span>
+                    Ethnographic observation
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #50e3c2;">→</span>
+                    Participatory action research
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #50e3c2;">→</span>
+                    Phenomenological inquiry
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #50e3c2;">→</span>
+                    Case study documentation
+                </li>
+            </ul>
+            
+            <h4 style="color: #50e3c2; margin-bottom: 15px;">📋 Member Contributions:</h4>
+            <ul style="list-style: none;">
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #50e3c2;">→</span>
+                    Research surveys & questionnaires
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #50e3c2;">→</span>
+                    Narrative reflections
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #50e3c2;">→</span>
+                    Micro-Ashram reporting
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #50e3c2;">→</span>
+                    Longitudinal check-ins
+                </li>
+            </ul>
+            
+            <h4 style="color: #50e3c2; margin-top: 20px; margin-bottom: 10px;">📊 Annual Output:</h4>
+            <p style="color: #ddd;"><strong>State of Village Health Report</strong> — Documents emerging themes, developmental shifts, cultural patterns across the network.</p>
+        </div>
+        
+        <!-- PLATFORM GROWTH -->
+        <h2>🌱 Growth Model</h2>
+        <div style="background: rgba(184, 233, 134, 0.1); border: 1px solid #b8e986; border-radius: 10px; padding: 30px; margin-bottom: 60px;">
+            <h4 style="color: #b8e986; margin-bottom: 15px;">🚫 NOT Algorithm-Driven</h4>
+            <p style="color: #ddd; margin-bottom: 20px;">No paid advertising, no algorithmic engagement. Intentional, relational growth that supports stability and trust.</p>
+            
+            <h4 style="color: #b8e986; margin-bottom: 15px;">✨ Growth Through:</h4>
+            <ul style="list-style: none;">
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #b8e986;">→</span>
+                    Word of mouth
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #b8e986;">→</span>
+                    Direct invitations
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #b8e986;">→</span>
+                    Email correspondence
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #b8e986;">→</span>
+                    Local gatherings & events
+                </li>
+                <li style="color: #bbb; padding: 8px 0; padding-left: 20px; position: relative;">
+                    <span style="position: absolute; left: 0; color: #b8e986;">→</span>
+                    Mentor-led community formation
+                </li>
+            </ul>
+        </div>
+        
+        <!-- LEGEND -->
+        <div class="legend">
+            <h3>🎨 Color Legend</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-color circles"></div>
+                    <div class="legend-text"><strong>Circles:</strong> Life-stage learning spaces</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color mentor"></div>
+                    <div class="legend-text"><strong>Mentorship:</strong> Village Mentor Training</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color research"></div>
+                    <div class="legend-text"><strong>Research:</strong> Data & findings hub</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color community"></div>
+                    <div class="legend-text"><strong>Community:</strong> Connection & support</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color public"></div>
+                    <div class="legend-text"><strong>Public:</strong> Free layer access</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

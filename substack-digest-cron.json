@@ -1,0 +1,14 @@
+{
+  "label": "substack-digest-morning",
+  "schedule": "0 7 * * *",
+  "timezone": "America/Los_Angeles",
+  "description": "Daily Substack digest at 7 AM PT",
+  "task": {
+    "type": "spawn-subagent",
+    "config": {
+      "mode": "run",
+      "task": "Run the daily Substack digest: 1) Execute `blogwatcher scan && blogwatcher articles --limit 4` to get top 4 articles, 2) For each article, extract title and summary, 3) Format as Telegram message with titles and summaries, 4) Send to telegram channel 458204267 using message tool with action=send",
+      "model": "anthropic/claude-haiku-4-5"
+    }
+  }
+}

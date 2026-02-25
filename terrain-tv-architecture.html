@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>terraintv.com — Architecture Diagram</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  body {
+    background: #0f1117;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, sans-serif;
+    padding: 40px;
+    margin: 0;
+  }
+  h1 {
+    color: #f97316;
+    font-size: 22px;
+    margin-bottom: 6px;
+    letter-spacing: -0.5px;
+  }
+  p.sub {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 32px;
+  }
+  .mermaid {
+    background: #0f1117;
+  }
+</style>
+</head>
+<body>
+<h1>terraintv.com — System Architecture</h1>
+<p class="sub">Full stack overview · Hetzner + Coolify · Sovereign by design</p>
+
+<div class="mermaid">
+%%{init: {'theme': 'dark', 'themeVariables': {'primaryColor': '#1e293b', 'primaryTextColor': '#e2e8f0', 'primaryBorderColor': '#f97316', 'lineColor': '#f97316', 'secondaryColor': '#1e293b', 'tertiaryColor': '#0f1117', 'fontSize': '14px'}}}%%
+
+flowchart TD
+
+  subgraph USERS["👥 Users"]
+    U1["🌐 Public Visitor\n(no login)"]
+    U2["👤 Free User\n(registered)"]
+    U3["⭐ Paid Subscriber\n(LLM access)"]
+  end
+
+  subgraph FRONTEND["🖥️ Frontend · Next.js Custom CMS"]
+    FE1["Video Browse\n& Search"]
+    FE2["Video Player\n(Embeds)"]
+    FE3["User Auth\n& Dashboard"]
+    FE4["🔒 AI Chat\n(Paid Only)"]
+    FE5["🛍️ Merch Link\n→ Shopify"]
+  end
+
+  subgraph BACKEND["⚙️ Backend API · Node.js"]
+    BE1["Auth Service\n(NextAuth.js)"]
+    BE2["Video API\n(list, search, embed)"]
+    BE3["Subscription API\n(plans, gating)"]
+    BE4["LLM API\n(RAG queries)"]
+    BE5["Admin API\n(channels, curation)"]
+  end
+
+  subgraph WORKERS["🔄 Background Workers"]
+    W1["RSS Ingest Cron\n(hourly)"]
+    W2["Whisper\nTranscription Worker"]
+    W3["Embedding\nPipeline"]
+  end
+
+  subgraph DATA["🗄️ Data Layer"]
+    DB1[("PostgreSQL\nvideos · users\nchannels · subs")]
+    DB2[("Vector DB\nQdrant / ChromaDB\nfor RAG")]
+  end
+
+  subgraph AI["🤖 AI Layer"]
+    AI1["Ollama\n(Local LLM)"]
+    AI2["faster-whisper\n(Transcription)"]
+    AI3["RAG Pipeline\n(query → context → LLM)"]
+  end
+
+  subgraph PAYMENTS["💳 Payments"]
+    P1["Stripe\n(Card Subscriptions)"]
+    P2["🟠 BTCPay Server\n(Bitcoin · Self-hosted)"]
+  end
+
+  subgraph EMAIL["📧 Email & CRM"]
+    E1["Resend\n(Transactional SMTP)"]
+    E2["Listmonk\n(CRM · Newsletters\nSelf-hosted)"]
+  end
+
+  subgraph VIDEOSRC["📺 Video Sources"]
+    VS1["YouTube\nRSS Feed"]
+    VS2["Rumble\nRSS Feed"]
+    VS3["BitChute\nRSS Feed"]
+  end
+
+  subgraph CONTENT["📚 LLM Knowledge Sources"]
+    C1["Video Transcripts"]
+    C2["whale.to\n& Alt Health Sites"]
+    C3["Books & PDFs"]
+    C4["Terrain Blogs\n(RSS)"]
+  end
+
+  subgraph INFRA["🏗️ Infrastructure · Hetzner + Coolify"]
+    I1["Coolify\n(Deployment Layer)"]
+    I2["Auto Backups\n+ Snapshots"]
+    I3["SSL · Firewall\nDDoS Protection"]
+  end
+
+  subgraph EXTERNAL["🔗 External"]
+    EX1["Shopify Starter\nshop.terraintv.com\n(Merch · Printify)"]
+  end
+
+  %% User flows
+  U1 --> FE1
+  U1 --> FE2
+  U2 --> FE3
+  U3 --> FE4
+  U1 & U2 & U3 --> FE5
+
+  %% Frontend → Backend
+  FE1 --> BE2
+  FE2 --> BE2
+  FE3 --> BE1
+  FE3 --> BE3
+  FE4 --> BE4
+  FE5 --> EX1
+
+  %% Backend → Data
+  BE1 & BE2 & BE3 & BE5 --> DB1
+  BE4 --> AI3
+
+  %% Workers → Data
+  W1 --> DB1
+  W1 --> W2
+  W2 --> W3
+  W3 --> DB2
+
+  %% Video sources → Workers
+  VS1 & VS2 & VS3 --> W1
+
+  %% AI
+  AI3 --> AI1
+  AI3 --> DB2
+  C1 & C2 & C3 & C4 --> W3
+
+  %% Payments → Backend
+  P1 & P2 --> BE3
+
+  %% Email triggers
+  BE3 --> E1
+  BE1 --> E2
+  E1 --> E2
+
+  %% Infrastructure wraps everything
+  I1 -.->|manages| BACKEND
+  I1 -.->|manages| WORKERS
+  I1 -.->|manages| DATA
+  I1 -.->|manages| AI
+  I1 -.->|manages| PAYMENTS
+  I1 -.->|manages| EMAIL
+  I2 -.->|protects| DATA
+</div>
+
+<script>
+  mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+</script>
+</body>
+</html>
