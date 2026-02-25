@@ -72,11 +72,11 @@ _Curated knowledge. Updated over time._
 4. Deploy frontend + backend to Hetzner
 5. Live MVP in 7 weeks
 
-**Festival Launch (April 30, 2026):**
+**Festival Launch (April 26, 2026):**
 - Premiere terrain.tv MVP alongside Jennifer's Awaken Ashram platform
 - Shared audience (health freedom + sovereignty)
 - Natural cross-promotion opportunity
-- 7-week MVP timeline = 2-week buffer before event
+- 7-week MVP timeline = 2-week buffer before event (4 days extra cushion!)
 
 **Next Steps:**
 1. Get Lovable account set up (this week)

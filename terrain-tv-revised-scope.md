@@ -185,7 +185,7 @@
 
 ---
 
-## Launch Event: Festival Premier (April 30, 2026)
+## Launch Event: Festival Premier (April 26, 2026)
 
 **Context:** Premiering alongside Jennifer's Awaken Ashram platform at the same event.
 
@@ -213,11 +213,11 @@
 - **Both:** End-to-end testing, bug fixes, performance optimization
 - **Result:** API stable, frontend responsive, search fast
 
-### Weeks 8-9 (Apr 16 - Apr 30): Polish & Festival Prep
+### Weeks 8-9 (Apr 16 - Apr 26): Polish & Festival Prep
 - **Soft launch:** April 16 (internal beta, gather feedback)
-- **Polish:** Apr 16-23 (fix bugs, optimize, design refinement)
-- **Festival prep:** Apr 24-30 (demo materials, marketing copy, screenshots)
-- **🎉 Public Premiere:** April 30 at festival (alongside Awaken Ashram)
+- **Polish:** Apr 16-22 (fix bugs, optimize, design refinement)
+- **Festival prep:** Apr 23-26 (demo materials, marketing copy, screenshots)
+- **🎉 Public Premiere:** April 26 at festival (alongside Awaken Ashram)
 
 ---
 
@@ -231,7 +231,7 @@
 - ✅ Mobile-friendly (people will view on phones)
 - ✅ Memorable tagline + one-liner pitch
 
-**Lovable Advantage:** You can refine design all the way until launch day. No frontend code to rewrite, just prompt adjustments.
+**Lovable Advantage:** You can refine design all the way until April 26. No frontend code to rewrite, just prompt adjustments. 4 extra days of wiggle room!
 
 ---
 
@@ -242,7 +242,7 @@
 3. **Weeks 1-2:** You iterate UI in Lovable (fast design feedback loops)
 4. **Weeks 1-7:** I build backend in parallel
 5. **Week 7:** Connect → test → launch
-6. **Apr 30:** Festival premiere 🎉
+6. **Apr 26:** Festival premiere 🎉
 
 ---
 
