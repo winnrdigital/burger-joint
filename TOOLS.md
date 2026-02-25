@@ -69,6 +69,7 @@ Your local environment and tools configuration.
 **All stored in 1Password (Shared vault):**
 - Gmail (OAuth via gogcli keychain)
 - OpenAI (for fallback LLM)
+- **Brave Search API** (web_search tool) ✅
 - Other service credentials (as added)
 
 **Never store in:**
@@ -76,11 +77,21 @@ Your local environment and tools configuration.
 - Environment files
 - Git repositories
 
-Use:
+### Retrieval Helper
+Use the `op-get` script:
 ```bash
-eval $(op signin)
-op item get '[Service Name]' --vault Shared --fields password --reveal
+# Get any secret
+bash ~/.openclaw/workspace/scripts/op-get "ItemName" "Shared" "field"
+
+# Example: Get Brave API key
+bash ~/.openclaw/workspace/scripts/op-get "Brave Search" "Shared" "credential"
 ```
+
+### Configured APIs
+- **Brave Search:** ✅ Ready (BRAVE_API_KEY env var set)
+  - Location: `~/.openclaw/.env.local`
+  - Used by: web_search tool
+  - Status: Active
 
 ## Quick Reference
 

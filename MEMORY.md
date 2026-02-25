@@ -194,6 +194,15 @@ Mike always handles client communications directly.
 - Vaults: Employee, Shared
 - Tested and working ✅
 
+## API Integrations (2026-02-25)
+
+**Brave Search API** ✅
+- Added to 1Password Shared vault
+- Extracted and configured: `~/.openclaw/.env.local`
+- BRAVE_API_KEY env var ready
+- web_search tool now operational
+- Can research topics, find sources, etc.
+
 ## History
 
 - **2026-02-21:** First boot. Mike introduced himself. Named me Merlin. BOOTSTRAP.md deleted.
