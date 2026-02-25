@@ -35,40 +35,49 @@ _Curated knowledge. Updated over time._
 ### terrain.tv — Video Curation + RAG Platform
 
 **FULL PROJECT DOCUMENTATION CREATED IN OBSIDIAN** (2026-02-24)
+**REVISED WITH LOVABLE INTEGRATION** (2026-02-25)
 
-**Architecture:**
-- **Frontend:** Next.js (App Router) + TailwindCSS, glassmorphism UI
-- **Backend:** Node.js + Express, lightweight, async-heavy
+**Architecture (Lovable + Custom Stack):**
+- **Frontend:** Lovable (you design beautiful UI) → exports to Node.js/React
+- **Backend:** Node.js + Express API (I build)
 - **Database:** PostgreSQL (videos, channels, transcripts) + Qdrant (Phase 2 vectors) + Redis (cache)
 - **Workers:** Bull job queue, node-cron for scheduling
 - **Video ingest:** YouTube, Rumble, BitChute via RSS (hourly)
 - **Transcription:** faster-whisper (local) + YouTube captions fallback
 - **Deployment:** Hetzner VPS (CPX21) + Coolify + Docker
 - **Payments (Phase 3):** Stripe + BTCPay + Shopify merch
-- **Tech Stack Decisions:** All documented with rationale
+- **Data connection:** Lovable frontend calls custom Node.js API (NOT Supabase)
 
 **Phases:**
-1. **MVP (Feb-Apr 2026):** Ingest + transcripts + search UI (500+ videos)
+1. **MVP (Feb-Apr 2026, 7 weeks):** Ingest + transcripts + search UI (500+ videos)
+   - Frontend time cut 50-70% by using Lovable
+   - Total timeline: 7 weeks (was 8-9)
 2. **Knowledge Base (May-Jun 2026):** Qdrant embeddings, RAG pipeline, external sources
 3. **AI Chat + Revenue (Jul-Sep 2026):** LLM integration, subscriptions, monetization
 
-**Obsidian Structure (8 folders, 17+ notes):**
-- 00-Overview (Charter, Roadmap, Quick Start)
-- 01-Architecture (System Design, Schema, API Spec, Tech Stack)
-- 02-Development (MVP checklist, Video Ingest, Transcription, Frontend)
-- 03-Content (Channel List, RSS Feeds, Strategy)
-- 04-Knowledge-Base (Terrain Theory reference)
-- 05-Operations (Deployment, Infrastructure)
-- 06-Business (Revenue Model, Goals)
-- 07-Session-Notes (daily logs)
-- 08-References (APIs, tools)
+**Time Savings:**
+- Frontend development: 4-6 weeks → 1-2 weeks (3-4 weeks saved!)
+- Overall MVP: 8-9 weeks → 7 weeks
+- Why: Lovable generates production-grade UI from prompts in hours
 
-**Next Immediate Steps:**
-1. Confirm list of specific YouTube/Rumble/BitChute channels to start with
-2. Set up Hetzner account + domain + DNS
-3. Create GitHub repos (backend, frontend)
-4. Initialize Node.js + Next.js boilerplate
-5. Get first RSS ingest worker running
+**GitHub Repos (Created 2026-02-25):**
+- `winnrdigital/terrain-tv-api` (Node.js backend)
+- `winnrdigital/terrain-tv-web` (Lovable frontend)
+- `winnrdigital/openclaw-workspace` (docs, scripts, memory)
+
+**Workflow:**
+1. You design UI in Lovable (beautiful by default)
+2. I build Node.js API + workers
+3. Lovable frontend calls `/api/videos`, `/api/search`, etc.
+4. Deploy frontend + backend to Hetzner
+5. Live MVP in 7 weeks
+
+**Next Steps:**
+1. Get Lovable account set up
+2. I provide detailed UI prompt (from OpenClaw)
+3. You iterate design in Lovable
+4. I build backend API + workers in parallel
+5. Connect + test → launch
 
 ### Awakened Ashram — Community Platform & Research Hub
 
